@@ -10,6 +10,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Lock
@@ -84,7 +85,8 @@ fun SmartCitizenApp() {
                 onReportIssue = { currentScreen = "report_issue" },
                 onViewIssue = { currentScreen = "issue_detail" },
                 onScanQR = { currentScreen = "scan_qr" },
-                onRegistrarColeta = { currentScreen = "scan_qr" }
+                onRegistrarColeta = { currentScreen = "scan_qr" },
+                onLogout = { currentScreen = "welcome" }
             )
             "report_issue" -> ReportIssueScreen(
                 viewModel = viewModel,
@@ -756,7 +758,8 @@ fun MainScaffold(
     onReportIssue: () -> Unit,
     onViewIssue: () -> Unit,
     onScanQR: () -> Unit,
-    onRegistrarColeta: () -> Unit
+    onRegistrarColeta: () -> Unit,
+    onLogout: () -> Unit
 ) {
     var selectedTab by remember { mutableIntStateOf(0) }
     val tabs = listOf("Início", "Zeladoria", "Coleta", "Ranking")
@@ -807,7 +810,8 @@ fun MainScaffold(
                 0 -> HomeScreen(
                     viewModel = viewModel,
                     onReportIssue = onReportIssue,
-                    onRegistrarColeta = onRegistrarColeta
+                    onRegistrarColeta = onRegistrarColeta,
+                    onLogout = onLogout
                 )
                 1 -> ZeladoriaScreen(onReportIssue = onReportIssue, onViewIssue = onViewIssue)
                 2 -> ColetaScreen(onScanQR = onScanQR)
@@ -821,7 +825,8 @@ fun MainScaffold(
 fun HomeScreen(
     viewModel: MainViewModel,
     onReportIssue: () -> Unit,
-    onRegistrarColeta: () -> Unit
+    onRegistrarColeta: () -> Unit,
+    onLogout: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -847,6 +852,9 @@ fun HomeScreen(
                     Column {
                         Text("Bem-vindo(a)", color = Color.White.copy(alpha = 0.8f), fontSize = 14.sp)
                         Text("Maria Silva", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                    }
+                    IconButton(onClick = onLogout) {
+                        Icon(Icons.AutoMirrored.Filled.ExitToApp, "Sair", tint = Color.White)
                     }
                     Box(
                         modifier = Modifier
